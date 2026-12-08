@@ -33,9 +33,22 @@
       --danger: #ef4444;
       --success: #10b981;
 
-      --free-day-bg: rgba(16, 185, 129, 0.045);
-      --free-day-border: rgba(16, 185, 129, 0.22);
+      /* Intensidade do dia */
+      --load-free-bg: rgba(16, 185, 129, 0.045);
+      --load-free-border: rgba(16, 185, 129, 0.25);
+      --load-free-text: #34d399;
 
+      --load-light-border: rgba(59, 130, 246, 0.3);
+      --load-light-text: #60a5fa;
+
+      --load-mod-border: rgba(245, 158, 11, 0.35);
+      --load-mod-text: #fbbf24;
+
+      --load-heavy-bg: rgba(249, 115, 22, 0.06);
+      --load-heavy-border: rgba(249, 115, 22, 0.4);
+      --load-heavy-text: #fb923c;
+
+      /* Feriado */
       --holiday-bg: rgba(239, 68, 68, 0.09);
       --holiday-border: rgba(239, 68, 68, 0.35);
       --holiday-text: #f87171;
@@ -489,15 +502,16 @@
     }
 
     .month-cell {
-      min-height: 100px;
+      min-height: 108px;
       border-right: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 7px;
+      padding: 7px 7px 6px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: background 0.15s;
+      position: relative;
     }
 
     .month-cell:nth-child(7n) {
@@ -508,8 +522,12 @@
       opacity: 0.3;
     }
 
-    .month-cell.is-free:not(.other-month):not(.is-holiday) {
-      background: var(--free-day-bg);
+    .month-cell.load-free:not(.other-month):not(.is-holiday) {
+      background: var(--load-free-bg);
+    }
+
+    .month-cell.load-heavy:not(.other-month):not(.is-holiday) {
+      background: var(--load-heavy-bg);
     }
 
     .month-cell.is-holiday:not(.other-month) {
@@ -544,30 +562,53 @@
       border-radius: 4px;
     }
 
-    .free-tag {
+    /* Etiquetas de Intensidade & Feriado */
+    .status-tag {
       font-family: var(--font-mono);
       font-size: 9.5px;
-      color: var(--success);
-      border: 1px solid var(--free-day-border);
       padding: 1px 5px;
       border-radius: 4px;
+      border: 1px solid;
+      line-height: 1.3;
+      white-space: nowrap;
     }
 
-    .holiday-tag {
-      font-family: var(--font-mono);
-      font-size: 9.5px;
+    .tag-free {
+      color: var(--load-free-text);
+      border-color: var(--load-free-border);
+      background: rgba(16, 185, 129, 0.08);
+    }
+
+    .tag-light {
+      color: var(--load-light-text);
+      border-color: var(--load-light-border);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .tag-mod {
+      color: var(--load-mod-text);
+      border-color: var(--load-mod-border);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .tag-heavy {
+      color: var(--load-heavy-text);
+      border-color: var(--load-heavy-border);
+      background: rgba(249, 115, 22, 0.12);
+    }
+
+    .tag-holiday {
       color: var(--holiday-text);
-      border: 1px solid var(--holiday-border);
-      background: rgba(239, 68, 68, 0.12);
-      padding: 1px 5px;
-      border-radius: 4px;
+      border-color: var(--holiday-border);
+      background: rgba(239, 68, 68, 0.14);
     }
 
     .month-pills {
       display: flex;
       flex-direction: column;
       gap: 3px;
-      margin-top: 6px;
+      margin: 6px 0;
+      flex: 1;
     }
 
     .month-pill {
@@ -584,6 +625,22 @@
       font-family: var(--font-mono);
       font-size: 10px;
       color: var(--text-secondary);
+    }
+
+    /* Barra de Intensidade na Base da Célula */
+    .load-bar-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .load-bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width 0.2s ease;
     }
 
     /* Weekly Tasks (Micro View) */
@@ -732,7 +789,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .modal-title {
@@ -746,6 +803,20 @@
       color: var(--text-secondary);
       font-size: 20px;
       cursor: pointer;
+    }
+
+    .day-summary-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 10px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-secondary);
     }
 
     .form-group {
@@ -843,8 +914,12 @@
         min-height: auto;
       }
       .month-cell {
-        min-height: 74px;
+        min-height: 78px;
         padding: 5px;
+      }
+      .status-tag {
+        font-size: 8.5px;
+        padding: 1px 4px;
       }
     }
   </style>
@@ -1016,7 +1091,6 @@
           </select>
         </div>
 
-        <!-- Dias da semana para repetição semanal -->
         <div class="form-group" id="weeklyDaysGroup" style="display:none;">
           <label>Dias da semana</label>
           <div class="weekday-picker" id="weekdayPicker">
@@ -1030,13 +1104,11 @@
           </div>
         </div>
 
-        <!-- Intervalo X dias -->
         <div class="form-group" id="customDaysGroup" style="display:none;">
           <label>Repetir a cada quantos dias?</label>
           <input type="number" id="customDaysInterval" min="1" max="365" value="3" />
         </div>
 
-        <!-- Data limite da repetição -->
         <div class="form-group" id="repeatUntilGroup" style="display:none;">
           <label>Repetir até (opcional)</label>
           <input type="date" id="eventRepeatUntil" />
@@ -1062,13 +1134,14 @@
     </div>
   </div>
 
-  <!-- MODAL: DETALHES DO DIA (VISÃO MENSAL + FERIADO) -->
+  <!-- MODAL: DETALHES DO DIA (VISÃO MENSAL + INTENSIDADE + FERIADO) -->
   <div class="modal-backdrop" id="dayDetailModal">
     <div class="modal">
       <div class="modal-header">
         <span class="modal-title" id="dayDetailTitle">Dia</span>
         <button class="close-btn" data-close="dayDetailModal">&times;</button>
       </div>
+      <div class="day-summary-bar" id="daySummaryBar"></div>
       <div id="dayDetailList" style="display:flex; flex-direction:column; gap:8px;"></div>
       <div class="modal-footer" style="justify-content: space-between;">
         <button type="button" class="btn" id="toggleHolidayBtn">Marcar Feriado</button>
@@ -1118,15 +1191,15 @@
     const SYNC_CFG_KEY = 'gplanner_firebase_cfg_v1';
 
     let state = {
-      events: [],     // Compromissos
-      tasks: [],      // Tarefas semanais
-      holidays: [],   // Array de strings ISO 'YYYY-MM-DD' marcados como feriado
+      events: [],
+      tasks: [],
+      holidays: [],
       updatedAt: 0
     };
 
     let uiState = {
       activeTab: 'calendar-view',
-      calMode: 'week', // 'week' | 'month'
+      calMode: 'week',
       anchorDate: new Date(),
       taskAnchorDate: new Date(),
       showDoneTasks: false,
@@ -1243,7 +1316,7 @@
     }
 
     /*****************************************************************
-     * UTILITÁRIOS DE DATA & FERIADOS
+     * UTILITÁRIOS DE DATA, FERIADOS & CARGA HORÁRIA
      *****************************************************************/
     function toISO(date) {
       const y = date.getFullYear();
@@ -1285,6 +1358,76 @@
 
     function isHoliday(iso) {
       return Array.isArray(state.holidays) && state.holidays.includes(iso);
+    }
+
+    /**
+     * Calcula a intensidade do dia com base na soma de horas dos compromissos:
+     * - Até 1h (<= 60 min): Livre
+     * - Acima de 1h até 5h (<= 300 min): Leve
+     * - Acima de 5h até 7h (<= 420 min): Moderado
+     * - Acima de 7h (> 420 min): Intenso
+     */
+    function getDayIntensity(events) {
+      let totalMinutes = 0;
+      events.forEach(ev => {
+        const [sh, sm] = ev.startTime.split(':').map(Number);
+        const [eh, em] = ev.endTime.split(':').map(Number);
+        const mins = Math.max(0, (eh * 60 + em) - (sh * 60 + sm));
+        totalMinutes += mins;
+      });
+
+      const hours = totalMinutes / 60;
+
+      if (hours <= 1.0) {
+        return {
+          level: 'free',
+          label: 'Livre',
+          tagClass: 'tag-free',
+          cellClass: 'load-free',
+          barColor: '#10b981',
+          barPercent: hours > 0 ? 15 : 0,
+          hours
+        };
+      }
+      if (hours <= 5.0) {
+        return {
+          level: 'light',
+          label: 'Leve',
+          tagClass: 'tag-light',
+          cellClass: '',
+          barColor: '#3b82f6',
+          barPercent: 38,
+          hours
+        };
+      }
+      if (hours <= 7.0) {
+        return {
+          level: 'mod',
+          label: 'Moderado',
+          tagClass: 'tag-mod',
+          cellClass: '',
+          barColor: '#f59e0b',
+          barPercent: 70,
+          hours
+        };
+      }
+      return {
+        level: 'heavy',
+        label: 'Intenso',
+        tagClass: 'tag-heavy',
+        cellClass: 'load-heavy',
+        barColor: '#f97316',
+        barPercent: 100,
+        hours
+      };
+    }
+
+    function formatHoursText(hours) {
+      if (hours === 0) return '0h';
+      const h = Math.floor(hours);
+      const m = Math.round((hours - h) * 60);
+      if (m === 0) return `${h}h`;
+      return `${h}h${String(m).padStart(2, '0')}`;
     }
 
     /*****************************************************************
@@ -1432,7 +1575,7 @@
     }
 
     /*****************************************************************
-     * RENDERIZAÇÃO: VISÃO MENSAL (FOCO EM DIAS LIVRES & FERIADOS)
+     * RENDERIZAÇÃO: VISÃO MENSAL (INTENSIDADE & FERIADOS)
      *****************************************************************/
     function renderMonthCalendar() {
       const year = uiState.anchorDate.getFullYear();
@@ -1451,20 +1594,23 @@
         const iso = toISO(d);
         const isCurrentMonth = d.getMonth() === month;
         const events = getEventsForDate(d);
-        const isFree = events.length === 0;
         const holiday = isHoliday(iso);
+        const intensity = getDayIntensity(events);
 
         const cell = document.createElement('div');
         cell.className = 'month-cell'
           + (!isCurrentMonth ? ' other-month' : '')
           + (iso === todayISO ? ' today' : '')
-          + (isFree ? ' is-free' : '')
+          + (intensity.cellClass ? ' ' + intensity.cellClass : '')
           + (holiday ? ' is-holiday' : '');
 
         let badgeHTML = '';
         if (isCurrentMonth) {
-          if (holiday) badgeHTML = '<span class="holiday-tag">Feriado</span>';
-          else if (isFree) badgeHTML = '<span class="free-tag">Livre</span>';
+          if (holiday) {
+            badgeHTML = '<span class="status-tag tag-holiday">Feriado</span>';
+          } else {
+            badgeHTML = `<span class="status-tag ${intensity.tagClass}">${intensity.label}</span>`;
+          }
         }
 
         let pillsHTML = '';
@@ -1476,12 +1622,17 @@
           pillsHTML += `<div class="month-more">+${events.length - 3} mais</div>`;
         }
 
+        const barHTML = isCurrentMonth && intensity.barPercent > 0
+          ? `<div class="load-bar-track"><div class="load-bar-fill" style="width:${intensity.barPercent}%; background:${intensity.barColor};"></div></div>`
+          : '';
+
         cell.innerHTML = `
           <div class="month-cell-top">
             <span class="month-day-num">${d.getDate()}</span>
             ${badgeHTML}
           </div>
           <div class="month-pills">${pillsHTML}</div>
+          ${barHTML}
         `;
 
         cell.onclick = () => openDayDetailModal(d);
@@ -1646,10 +1797,20 @@
       uiState.selectedMonthDay = date;
       const iso = toISO(date);
       const holiday = isHoliday(iso);
+      const events = getEventsForDate(date);
+      const intensity = getDayIntensity(events);
 
       document.getElementById('dayDetailTitle').textContent = date.toLocaleDateString('pt-BR', {
         weekday: 'long', day: '2-digit', month: 'long'
       });
+
+      const summaryBar = document.getElementById('daySummaryBar');
+      summaryBar.innerHTML = `
+        <span>Carga ocupada: <strong>${formatHoursText(intensity.hours)}</strong></span>
+        <span class="status-tag ${holiday ? 'tag-holiday' : intensity.tagClass}">
+          ${holiday ? 'Feriado • ' + intensity.label : intensity.label}
+        </span>
+      `;
 
       const holidayBtn = document.getElementById('toggleHolidayBtn');
       if (holiday) {
@@ -1662,7 +1823,6 @@
 
       const list = document.getElementById('dayDetailList');
       list.innerHTML = '';
-      const events = getEventsForDate(date);
 
       if (events.length === 0) {
         list.innerHTML = `<div class="helper-text">${holiday ? 'Dia marcado como feriado — sem compromissos.' : 'Dia livre — nenhum compromisso agendado.'}</div>`;
