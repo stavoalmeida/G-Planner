@@ -9,9 +9,56 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="G-Planner" />
 
-  <!-- Ícone estilizado embutido (Favicon & Tela Inicial iOS) -->
+  <!-- Favicon SVG & Placeholder para Apple Touch Icon PNG gerado via Canvas -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%230d1117'/%3E%3Crect x='6' y='6' width='116' height='116' rx='22' fill='none' stroke='%232b323b' stroke-width='4'/%3E%3Cpath d='M86 44H50C43.37 44 38 49.37 38 56V72C38 78.63 43.37 84 50 84H78C84.63 84 90 78.63 90 72V64H64' fill='none' stroke='%233b82f6' stroke-width='11' stroke-linecap='square'/%3E%3Ccircle cx='90' cy='44' r='6' fill='%23f59e0b'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%230d1117'/%3E%3Cpath d='M120 62H70C60.6 62 53 69.6 53 79V101C53 110.4 60.6 118 70 118H110C119.4 118 127 110.4 127 101V90H90' fill='none' stroke='%233b82f6' stroke-width='15' stroke-linecap='square'/%3E%3Ccircle cx='126' cy='62' r='8' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="" />
+
+  <script>
+    // Gera PNG 180x180 real em tempo real para o iOS Safari aceitar como ícone da Tela de Início
+    (function generateAppleTouchIconPNG() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 180;
+        canvas.height = 180;
+        const ctx = canvas.getContext('2d');
+
+        // Fundo escuro
+        ctx.fillStyle = '#0d1117';
+        ctx.fillRect(0, 0, 180, 180);
+
+        // Moldura sutil
+        ctx.strokeStyle = '#252c37';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(10, 10, 160, 160);
+
+        // Letra G geométrica azul
+        ctx.strokeStyle = '#3b82f6';
+        ctx.lineWidth = 16;
+        ctx.lineCap = 'square';
+        ctx.lineJoin = 'miter';
+        ctx.beginPath();
+        ctx.moveTo(122, 60);
+        ctx.lineTo(68, 60);
+        ctx.lineTo(54, 74);
+        ctx.lineTo(54, 106);
+        ctx.lineTo(68, 120);
+        ctx.lineTo(112, 120);
+        ctx.lineTo(126, 106);
+        ctx.lineTo(126, 90);
+        ctx.lineTo(90, 90);
+        ctx.stroke();
+
+        // Ponto âmbar
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.arc(126, 60, 9, 0, Math.PI * 2);
+        ctx.fill();
+
+        const pngUrl = canvas.toDataURL('image/png');
+        document.getElementById('appleTouchIcon').setAttribute('href', pngUrl);
+      } catch (e) {}
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -74,6 +121,12 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       background-color: var(--bg-base);
       color: var(--text-primary);
@@ -83,7 +136,6 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      overflow-x: hidden;
     }
 
     /* Header & Tabs */
@@ -98,6 +150,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
+      width: 100%;
     }
 
     .brand {
@@ -110,6 +163,7 @@
       letter-spacing: -0.03em;
       color: var(--text-primary);
       user-select: none;
+      flex-shrink: 0;
     }
 
     .brand-logo {
@@ -131,6 +185,10 @@
       border-radius: 8px;
       padding: 3px;
       gap: 4px;
+    }
+
+    .main-nav-tabs {
+      order: 2;
     }
 
     .tab-btn {
@@ -176,7 +234,9 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      order: 3;
+      flex-shrink: 0;
     }
 
     .btn {
@@ -193,6 +253,7 @@
       justify-content: center;
       gap: 6px;
       transition: background 0.15s, border-color 0.15s;
+      white-space: nowrap;
     }
 
     .btn:hover {
@@ -235,7 +296,7 @@
     .sync-badge {
       font-family: var(--font-mono);
       font-size: 11px;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 99px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-base);
@@ -245,6 +306,7 @@
       align-items: center;
       gap: 6px;
       transition: border-color 0.15s;
+      white-space: nowrap;
     }
 
     .sync-badge:hover {
@@ -256,6 +318,7 @@
       height: 7px;
       border-radius: 50%;
       background: var(--text-muted);
+      flex-shrink: 0;
     }
 
     .sync-dot.online { background: var(--success); }
@@ -272,6 +335,7 @@
 
     .view-section {
       display: none;
+      width: 100%;
     }
 
     .view-section.active {
@@ -284,22 +348,23 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 14px;
+      width: 100%;
     }
 
     .toolbar-left, .toolbar-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
     .period-title {
       font-family: var(--font-mono);
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 600;
-      min-width: 175px;
+      min-width: 155px;
       text-align: center;
     }
 
@@ -307,7 +372,7 @@
     .legend {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       font-size: 11.5px;
       color: var(--text-secondary);
       flex-wrap: wrap;
@@ -331,18 +396,20 @@
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
       overflow: hidden;
+      width: 100%;
     }
 
     .week-scroll {
       overflow-x: auto;
       overflow-y: auto;
-      max-height: calc(100vh - 180px);
+      max-height: calc(100vh - 190px);
       position: relative;
+      width: 100%;
     }
 
     .week-grid-header {
       display: grid;
-      grid-template-columns: 54px repeat(7, minmax(128px, 1fr));
+      grid-template-columns: 50px repeat(7, minmax(120px, 1fr));
       background: var(--bg-elevated);
       border-bottom: 1px solid var(--border-subtle);
       position: sticky;
@@ -351,7 +418,7 @@
     }
 
     .week-day-head {
-      padding: 9px 8px;
+      padding: 9px 6px;
       text-align: center;
       border-left: 1px solid var(--border-subtle);
     }
@@ -389,7 +456,7 @@
 
     .week-body {
       display: grid;
-      grid-template-columns: 54px repeat(7, minmax(128px, 1fr));
+      grid-template-columns: 50px repeat(7, minmax(120px, 1fr));
       position: relative;
     }
 
@@ -491,6 +558,7 @@
       border: 1px solid var(--border-subtle);
       border-radius: 10px;
       overflow: hidden;
+      width: 100%;
     }
 
     .month-weekdays {
@@ -501,7 +569,7 @@
     }
 
     .month-weekdays div {
-      padding: 9px;
+      padding: 9px 4px;
       text-align: center;
       font-size: 11px;
       text-transform: uppercase;
@@ -515,16 +583,17 @@
     }
 
     .month-cell {
-      min-height: 108px;
+      min-height: 106px;
       border-right: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 7px 7px 6px;
+      padding: 6px 6px 5px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: background 0.15s;
       position: relative;
+      min-width: 0;
     }
 
     .month-cell:nth-child(7n) {
@@ -555,12 +624,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
     }
 
     .month-day-num {
       font-family: var(--font-mono);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
     }
 
@@ -571,19 +640,21 @@
     .month-cell.today .month-day-num {
       background: var(--accent);
       color: #fff;
-      padding: 1px 6px;
+      padding: 1px 5px;
       border-radius: 4px;
     }
 
     /* Etiquetas de Intensidade & Feriado */
     .status-tag {
       font-family: var(--font-mono);
-      font-size: 9.5px;
-      padding: 1px 5px;
+      font-size: 9px;
+      padding: 1px 4px;
       border-radius: 4px;
       border: 1px solid;
       line-height: 1.3;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .tag-free {
@@ -620,13 +691,14 @@
       display: flex;
       flex-direction: column;
       gap: 3px;
-      margin: 6px 0;
+      margin: 5px 0;
       flex: 1;
+      min-width: 0;
     }
 
     .month-pill {
-      font-size: 11px;
-      padding: 2px 5px;
+      font-size: 10.5px;
+      padding: 2px 4px;
       border-radius: 3px;
       white-space: nowrap;
       overflow: hidden;
@@ -636,7 +708,7 @@
 
     .month-more {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--text-secondary);
     }
 
@@ -662,6 +734,7 @@
       gap: 12px;
       overflow-x: auto;
       padding-bottom: 8px;
+      width: 100%;
     }
 
     .task-day-card {
@@ -776,6 +849,7 @@
       grid-template-columns: 1fr 1.25fr;
       gap: 16px;
       align-items: start;
+      width: 100%;
     }
 
     .panel-card {
@@ -784,6 +858,7 @@
       border-radius: 10px;
       padding: 16px;
       margin-bottom: 16px;
+      width: 100%;
     }
 
     .panel-header {
@@ -992,6 +1067,7 @@
       grid-template-columns: 1fr 1fr;
       gap: 16px;
       align-items: start;
+      width: 100%;
     }
 
     .spotlight-card {
@@ -1181,12 +1257,32 @@
     @media (max-width: 768px) {
       header {
         padding: 10px 12px;
+        flex-wrap: wrap;
+        gap: 8px;
       }
-      .brand span {
-        display: none;
+      .brand {
+        order: 1;
       }
-      .icon-tab {
-        padding: 7px 11px;
+      .header-actions {
+        order: 2;
+        gap: 5px;
+      }
+      .header-actions .btn {
+        padding: 5px 8px;
+        font-size: 11.5px;
+      }
+      .sync-badge {
+        padding: 4px 8px;
+        font-size: 10.5px;
+      }
+      .main-nav-tabs {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+      }
+      .main-nav-tabs .icon-tab {
+        flex: 1;
+        padding: 7px 0;
       }
       main {
         padding: 12px;
@@ -1198,12 +1294,12 @@
         min-height: auto;
       }
       .month-cell {
-        min-height: 78px;
-        padding: 5px;
+        min-height: 76px;
+        padding: 4px;
       }
       .status-tag {
-        font-size: 8.5px;
-        padding: 1px 4px;
+        font-size: 8px;
+        padding: 1px 3px;
       }
       .hobby-add-row {
         grid-template-columns: 1fr;
@@ -1225,7 +1321,7 @@
     </div>
 
     <!-- 4 Abas com Ícones -->
-    <div class="nav-tabs">
+    <div class="nav-tabs main-nav-tabs">
       <!-- 1. Compromissos -->
       <button class="tab-btn icon-tab active" data-tab="calendar-view" title="Compromissos" aria-label="Compromissos">
         <svg viewBox="0 0 24 24">
@@ -1242,7 +1338,7 @@
           <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
         </svg>
       </button>
-      <!-- 3. Hobbies & Frequência -->
+      <!-- 3. Hobbies & Frequência (Controle de Videogame) -->
       <button class="tab-btn icon-tab" data-tab="hobbies-view" title="Hobbies" aria-label="Hobbies">
         <svg viewBox="0 0 24 24">
           <line x1="6" y1="12" x2="10" y2="12"></line>
@@ -1577,8 +1673,8 @@
       events: [],
       tasks: [],
       holidays: [],
-      hobbies: [],     // { id, titulo, categoria, cor }
-      hobbyLogs: {},   // { 'YYYY-MM-DD': [id1, id2] }
+      hobbies: [],
+      hobbyLogs: {},
       updatedAt: 0
     };
 
@@ -1726,7 +1822,6 @@
           state.updatedAt = parsed.updatedAt || 0;
         }
 
-        // Migração automática caso existam dados antigos do Nerdifique-se neste navegador
         const legacyHobbies = localStorage.getItem('nerdfique_hobbies');
         const legacyLogs = localStorage.getItem('nerdfique_logs');
         if (legacyHobbies && state.hobbies.length === 0) {
