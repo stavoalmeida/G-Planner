@@ -22,16 +22,13 @@
         canvas.height = 180;
         const ctx = canvas.getContext('2d');
 
-        // Fundo escuro
         ctx.fillStyle = '#0d1117';
         ctx.fillRect(0, 0, 180, 180);
 
-        // Moldura sutil
         ctx.strokeStyle = '#252c37';
         ctx.lineWidth = 4;
         ctx.strokeRect(10, 10, 160, 160);
 
-        // Letra G geométrica azul
         ctx.strokeStyle = '#3b82f6';
         ctx.lineWidth = 16;
         ctx.lineCap = 'square';
@@ -48,7 +45,6 @@
         ctx.lineTo(90, 90);
         ctx.stroke();
 
-        // Ponto âmbar
         ctx.fillStyle = '#f59e0b';
         ctx.beginPath();
         ctx.arc(126, 60, 9, 0, Math.PI * 2);
@@ -1664,7 +1660,7 @@
 
   <script>
     /*****************************************************************
-     * ESTADO & ARMAZENAMENTO UNIFICADO (G-PLANNER + NERDIFIQUE-SE)
+     * ESTADO & ARMAZENAMENTO UNIFICADO (MERGE SEGURO POR ID)
      *****************************************************************/
     const STORAGE_KEY = 'gplanner_data_v1';
     const SYNC_CFG_KEY = 'gplanner_firebase_cfg_v1';
@@ -1675,6 +1671,7 @@
       holidays: [],
       hobbies: [],
       hobbyLogs: {},
+      deletedIds: [],
       updatedAt: 0
     };
 
@@ -1809,6 +1806,28 @@
       ]
     };
 
+    function mergeById(localArr, cloudArr, deletedSet) {
+      const map = new Map();
+      (cloudArr || []).forEach(item => {
+        if (item && item.id && !deletedSet.has(item.id)) map.set(item.id, item);
+      });
+      (localArr || []).forEach(item => {
+        if (item && item.id && !deletedSet.has(item.id)) map.set(item.id, item);
+      });
+      return Array.from(map.values());
+    }
+
+    function markDeleted(id) {
+      if (!id) return;
+      state.deletedIds = state.deletedIds || [];
+      if (!state.deletedIds.includes(id)) {
+        state.deletedIds.push(id);
+        if (state.deletedIds.length > 250) {
+          state.deletedIds = state.deletedIds.slice(-250);
+        }
+      }
+    }
+
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1819,9 +1838,11 @@
           state.holidays = parsed.holidays || [];
           state.hobbies = parsed.hobbies || [];
           state.hobbyLogs = parsed.hobbyLogs || {};
+          state.deletedIds = parsed.deletedIds || [];
           state.updatedAt = parsed.updatedAt || 0;
         }
 
+        // Migra dados antigos apenas em memória antes de sincronizar com a nuvem
         const legacyHobbies = localStorage.getItem('nerdfique_hobbies');
         const legacyLogs = localStorage.getItem('nerdfique_logs');
         if (legacyHobbies && state.hobbies.length === 0) {
@@ -1831,7 +1852,6 @@
             if (legacyLogs) {
               state.hobbyLogs = JSON.parse(legacyLogs) || {};
             }
-            saveState();
           }
         }
       } catch (e) {
@@ -1878,21 +1898,55 @@
         unsubscribeFirestore = docRef.onSnapshot((doc) => {
           setSyncStatus('online', 'Nuvem OK');
           if (!doc.exists) {
-            pushToCloud();
+            if (state.events.length || state.tasks.length || state.hobbies.length) {
+              pushToCloud();
+            }
             return;
           }
           const cloudData = doc.data();
-          if (cloudData && (cloudData.updatedAt || 0) > state.updatedAt) {
-            isRemoteUpdate = true;
-            state.events = cloudData.events || [];
-            state.tasks = cloudData.tasks || [];
-            state.holidays = cloudData.holidays || [];
-            state.hobbies = cloudData.hobbies || [];
-            state.hobbyLogs = cloudData.hobbyLogs || {};
-            state.updatedAt = cloudData.updatedAt;
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-            renderAll();
-            isRemoteUpdate = false;
+          if (!cloudData) return;
+
+          const deletedSet = new Set([
+            ...(state.deletedIds || []),
+            ...(cloudData.deletedIds || [])
+          ]);
+
+          const mergedEvents = mergeById(state.events, cloudData.events, deletedSet);
+          const mergedTasks = mergeById(state.tasks, cloudData.tasks, deletedSet);
+          const mergedHobbies = mergeById(state.hobbies, cloudData.hobbies, deletedSet);
+          const mergedHolidays = Array.from(new Set([
+            ...(state.holidays || []),
+            ...(cloudData.holidays || [])
+          ]));
+
+          const mergedLogs = { ...(cloudData.hobbyLogs || {}) };
+          Object.keys(state.hobbyLogs || {}).forEach(day => {
+            mergedLogs[day] = Array.from(new Set([
+              ...(mergedLogs[day] || []),
+              ...(state.hobbyLogs[day] || [])
+            ]));
+          });
+
+          const needsCloudUpdate =
+            mergedEvents.length !== (cloudData.events || []).length ||
+            mergedTasks.length !== (cloudData.tasks || []).length ||
+            mergedHobbies.length !== (cloudData.hobbies || []).length ||
+            mergedHolidays.length !== (cloudData.holidays || []).length;
+
+          isRemoteUpdate = true;
+          state.events = mergedEvents;
+          state.tasks = mergedTasks;
+          state.hobbies = mergedHobbies;
+          state.holidays = mergedHolidays;
+          state.hobbyLogs = mergedLogs;
+          state.deletedIds = Array.from(deletedSet).slice(-250);
+          state.updatedAt = Math.max(state.updatedAt, cloudData.updatedAt || 0);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderAll();
+          isRemoteUpdate = false;
+
+          if (needsCloudUpdate) {
+            pushToCloud();
           }
         }, (err) => {
           console.error('Erro Firestore:', err);
@@ -1915,6 +1969,7 @@
         holidays: state.holidays,
         hobbies: state.hobbies,
         hobbyLogs: state.hobbyLogs,
+        deletedIds: state.deletedIds || [],
         updatedAt: state.updatedAt
       }).then(() => {
         setSyncStatus('online', 'Nuvem OK');
@@ -2389,6 +2444,7 @@
     }
 
     function removeHobby(id) {
+      markDeleted(id);
       state.hobbies = state.hobbies.filter(h => h.id !== id);
       saveState();
     }
@@ -2735,6 +2791,7 @@
     };
 
     document.getElementById('clearDoneTasksBtn').onclick = () => {
+      state.tasks.filter(t => t.done).forEach(t => markDeleted(t.id));
       state.tasks = state.tasks.filter(t => !t.done);
       saveState();
     };
@@ -2751,7 +2808,7 @@
       const corLivre = HOBBY_PALETTE.find(c => !coresUsadas.includes(c)) || HOBBY_PALETTE[state.hobbies.length % HOBBY_PALETTE.length];
 
       state.hobbies.push({
-        id: Date.now(),
+        id: 'hob_' + Date.now(),
         titulo,
         categoria: cat,
         cor: corLivre
@@ -2811,7 +2868,7 @@
         const coresUsadas = state.hobbies.map(h => h.cor);
         const corLivre = HOBBY_PALETTE.find(c => !coresUsadas.includes(c)) || HOBBY_PALETTE[state.hobbies.length % HOBBY_PALETTE.length];
         state.hobbies.push({
-          id: Date.now(),
+          id: 'hob_' + Date.now(),
           titulo: item.titulo,
           categoria: item.categoria,
           cor: corLivre
@@ -2891,6 +2948,7 @@
 
     document.getElementById('deleteSeriesBtn').onclick = () => {
       const id = document.getElementById('eventId').value;
+      markDeleted(id);
       state.events = state.events.filter(x => x.id !== id);
       document.getElementById('eventModal').classList.remove('open');
       saveState();
@@ -2951,6 +3009,7 @@
             state.holidays = imported.holidays || [];
             state.hobbies = imported.hobbies || [];
             state.hobbyLogs = imported.hobbyLogs || {};
+            state.deletedIds = imported.deletedIds || [];
             saveState();
           }
         } catch (err) {
