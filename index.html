@@ -30,6 +30,7 @@
       --text-muted: #656d76;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
+      --gold: #f59e0b;
       --danger: #ef4444;
       --success: #10b981;
 
@@ -53,7 +54,7 @@
       --holiday-border: rgba(239, 68, 68, 0.35);
       --holiday-text: #f87171;
 
-      /* Categorias */
+      /* Categorias Compromissos */
       --cat-trabalho: #3b82f6;
       --cat-faculdade: #8b5cf6;
       --cat-projetos: #f59e0b;
@@ -93,7 +94,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       position: sticky;
       top: 0;
       z-index: 40;
@@ -159,7 +160,7 @@
     }
 
     .icon-tab {
-      padding: 7px 18px;
+      padding: 7px 15px;
     }
 
     .icon-tab svg {
@@ -189,6 +190,7 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       transition: background 0.15s, border-color 0.15s;
     }
@@ -207,6 +209,17 @@
     .btn-primary:hover {
       background: var(--accent-hover);
       border-color: var(--accent-hover);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #0d1117;
+      font-weight: 600;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.08);
     }
 
     .btn-danger {
@@ -627,7 +640,6 @@
       color: var(--text-secondary);
     }
 
-    /* Barra de Intensidade na Base da Célula */
     .load-bar-track {
       width: 100%;
       height: 3px;
@@ -756,6 +768,269 @@
     .task-text {
       flex: 1;
       word-break: break-word;
+    }
+
+    /* ================= HOBBIES & EXPLORAR ================= */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .panel-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .hobby-add-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr auto;
+      gap: 8px;
+    }
+
+    .hobby-check-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hobby-check-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .hobby-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .custom-checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+
+    .hobby-color-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 6px;
+    }
+
+    .hobby-title {
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .hobby-title.checked-text {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    .hobby-cat-sub {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .icon-del-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px 8px;
+      border-radius: 4px;
+    }
+
+    .icon-del-btn:hover {
+      color: var(--danger);
+      background: rgba(239, 68, 68, 0.1);
+    }
+
+    /* Calendário de Frequência de Hobbies */
+    .hcal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .hcal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+    }
+
+    .hcal-cell {
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-radius: 7px;
+      min-height: 50px;
+      padding: 5px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hcal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+
+    .hcal-cell.today {
+      border-color: var(--accent);
+    }
+
+    .hcal-day-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text-secondary);
+    }
+
+    .hcal-cell.today .hcal-day-num {
+      color: var(--accent);
+    }
+
+    .hcal-dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .hcal-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .hcal-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .hcal-legend-item {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .stats-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 12.5px;
+    }
+
+    .stats-table td {
+      padding: 8px 4px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stats-label {
+      color: var(--text-secondary);
+    }
+
+    .stats-val {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+
+    /* Explorar */
+    .explore-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .spotlight-card {
+      border-left: 3px solid var(--accent);
+    }
+
+    .explore-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: rgba(59, 130, 246, 0.14);
+      color: #60a5fa;
+      margin-bottom: 8px;
+    }
+
+    .spotlight-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .spotlight-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .idea-output {
+      margin-top: 12px;
+      padding: 12px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--gold);
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--text-primary);
+      display: none;
     }
 
     /* Modals */
@@ -897,12 +1172,21 @@
       margin-top: 4px;
     }
 
+    @media (max-width: 900px) {
+      .split-grid, .explore-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 768px) {
       header {
         padding: 10px 12px;
       }
       .brand span {
         display: none;
+      }
+      .icon-tab {
+        padding: 7px 11px;
       }
       main {
         padding: 12px;
@@ -921,6 +1205,9 @@
         font-size: 8.5px;
         padding: 1px 4px;
       }
+      .hobby-add-row {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -937,8 +1224,9 @@
       <span>G-Planner</span>
     </div>
 
-    <!-- Abas com Ícones -->
+    <!-- 4 Abas com Ícones -->
     <div class="nav-tabs">
+      <!-- 1. Compromissos -->
       <button class="tab-btn icon-tab active" data-tab="calendar-view" title="Compromissos" aria-label="Compromissos">
         <svg viewBox="0 0 24 24">
           <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -947,10 +1235,24 @@
           <line x1="3" y1="10" x2="21" y2="10"></line>
         </svg>
       </button>
+      <!-- 2. Tarefas da Semana -->
       <button class="tab-btn icon-tab" data-tab="tasks-view" title="Tarefas da Semana" aria-label="Tarefas da Semana">
         <svg viewBox="0 0 24 24">
           <path d="M9 11l3 3L22 4"></path>
           <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+      </button>
+      <!-- 3. Hobbies & Frequência -->
+      <button class="tab-btn icon-tab" data-tab="hobbies-view" title="Hobbies" aria-label="Hobbies">
+        <svg viewBox="0 0 24 24">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+      </button>
+      <!-- 4. Explorar -->
+      <button class="tab-btn icon-tab" data-tab="explore-view" title="Explorar" aria-label="Explorar">
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
         </svg>
       </button>
     </div>
@@ -1030,6 +1332,88 @@
 
       <div class="tasks-board" id="tasksBoard"></div>
     </section>
+
+    <!-- ABA 3: HOBBIES & FREQUÊNCIA -->
+    <section id="hobbies-view" class="view-section">
+      <div class="split-grid">
+        <!-- Coluna Esquerda: Cadastro & Check-in -->
+        <div>
+          <div class="panel-card">
+            <div class="panel-header">
+              <span class="panel-label">Novo Hobby</span>
+            </div>
+            <div class="hobby-add-row">
+              <input type="text" id="inputHobbyTitulo" placeholder="Nome" />
+              <input type="text" id="inputHobbyCat" list="categoriasSalvas" placeholder="Categoria" />
+              <button class="btn btn-primary" id="addHobbyBtn">+</button>
+            </div>
+            <datalist id="categoriasSalvas"></datalist>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <span class="panel-label">Check-in</span>
+              <span class="hobby-cat-sub" id="checkinDataLabel" style="font-family:var(--font-mono);"></span>
+            </div>
+            <div id="listaHobbies"></div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Calendário de Frequência -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <span class="panel-label">Frequência</span>
+            <div class="nav-tabs">
+              <button class="tab-btn active" id="btnHCalMes">Mês</button>
+              <button class="tab-btn" id="btnHCalSemana">Semana</button>
+            </div>
+          </div>
+
+          <div class="toolbar" style="margin-bottom:10px;">
+            <button class="btn" id="prevHCalBtn">&lt;</button>
+            <span class="period-title" id="hcalPeriodoTitulo" style="font-size:13px;">--</span>
+            <button class="btn" id="nextHCalBtn">&gt;</button>
+          </div>
+
+          <div class="hcal-weekdays">
+            <div>Dom</div><div>Seg</div><div>Ter</div><div>Qua</div><div>Qui</div><div>Sex</div><div>Sáb</div>
+          </div>
+          <div class="hcal-grid" id="hcalGrid"></div>
+
+          <div class="hcal-legend" id="hcalLegenda"></div>
+          <table class="stats-table" id="tabelaResumoMes"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABA 4: EXPLORAR -->
+    <section id="explore-view" class="view-section">
+      <div class="explore-grid">
+        <!-- Novo Hobby Escalável -->
+        <div class="panel-card spotlight-card">
+          <div class="panel-header">
+            <span class="panel-label">Hobby Contínuo</span>
+            <button class="btn" id="trocarHobbySugBtn">↻</button>
+          </div>
+          <span class="explore-badge" id="hobbySugCat"></span>
+          <div class="spotlight-title" id="hobbySugTitulo"></div>
+          <p class="spotlight-desc" id="hobbySugDesc"></p>
+          <button class="btn btn-primary" style="width:100%;" id="salvarSugHobbyBtn">+ Adicionar aos Hobbies</button>
+        </div>
+
+        <!-- Ação / Ideia Pontual por Tema -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <span class="panel-label">Sair do Óbvio</span>
+          </div>
+          <div class="form-group">
+            <select id="selectCategoriaExplorar"></select>
+          </div>
+          <button class="btn btn-gold" style="width:100%;" id="gerarIdeiaBtn">Sortear Ação</button>
+          <div class="idea-output" id="boxSugestao"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- MODAL: CRIAR / EDITAR COMPROMISSO -->
@@ -1046,7 +1430,7 @@
 
         <div class="form-group">
           <label>Título</label>
-          <input type="text" id="eventTitle" required placeholder="Ex: Aula de Concreto, Reunião, Cinema..." />
+          <input type="text" id="eventTitle" required placeholder="Título do compromisso" />
         </div>
 
         <div class="form-row">
@@ -1081,12 +1465,12 @@
         <div class="form-group">
           <label>Repetição</label>
           <select id="eventRepeat">
-            <option value="none">Não se repete (Evento único)</option>
+            <option value="none">Não se repete</option>
             <option value="daily">Todos os dias</option>
-            <option value="weekdays">Segunda a Sexta (Dias úteis)</option>
-            <option value="weekly">Semanalmente (Escolher dias)</option>
-            <option value="biweekly">A cada 15 dias (Quinzenal)</option>
-            <option value="monthly">Mensalmente (Mesmo dia do mês)</option>
+            <option value="weekdays">Segunda a Sexta</option>
+            <option value="weekly">Semanalmente</option>
+            <option value="biweekly">A cada 15 dias</option>
+            <option value="monthly">Mensalmente</option>
             <option value="custom_days">A cada X dias</option>
           </select>
         </div>
@@ -1105,19 +1489,18 @@
         </div>
 
         <div class="form-group" id="customDaysGroup" style="display:none;">
-          <label>Repetir a cada quantos dias?</label>
+          <label>Intervalo em dias</label>
           <input type="number" id="customDaysInterval" min="1" max="365" value="3" />
         </div>
 
         <div class="form-group" id="repeatUntilGroup" style="display:none;">
           <label>Repetir até (opcional)</label>
           <input type="date" id="eventRepeatUntil" />
-          <div class="helper-text">Deixe em branco para repetir indefinidamente.</div>
         </div>
 
         <div class="form-group">
-          <label>Notas / Detalhes</label>
-          <textarea id="eventNotes" rows="2" placeholder="Observações rápidas..."></textarea>
+          <label>Notas</label>
+          <textarea id="eventNotes" rows="2"></textarea>
         </div>
 
         <div class="modal-footer" style="justify-content: space-between;">
@@ -1157,24 +1540,20 @@
   <div class="modal-backdrop" id="syncModal">
     <div class="modal">
       <div class="modal-header">
-        <span class="modal-title">Sincronização G-Planner (Firebase)</span>
+        <span class="modal-title">Sincronização (Firebase)</span>
         <button class="close-btn" data-close="syncModal">&times;</button>
       </div>
-      <p class="helper-text" style="margin-bottom:12px;">
-        Cole o objeto <code>firebaseConfig</code> do seu projeto Firebase (Firestore ativado) para sincronizar automaticamente entre celular e computador.
-      </p>
       <div class="form-group">
         <label>Firebase Config (JSON)</label>
         <textarea id="firebaseConfigInput" rows="6" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "..."}'></textarea>
       </div>
       <div class="form-group">
-        <label>ID do Espaço de Sincronização (Palavra-chave única)</label>
-        <input type="text" id="syncSpaceId" placeholder="Ex: gustavo-gp-2026" />
-        <div class="helper-text">Use o mesmo ID no celular e no notebook para compartilhar os dados.</div>
+        <label>ID do Espaço</label>
+        <input type="text" id="syncSpaceId" placeholder="ID único" />
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-danger" id="disconnectSyncBtn">Desconectar</button>
-        <button type="button" class="btn btn-primary" id="saveSyncBtn">Conectar & Sincronizar</button>
+        <button type="button" class="btn btn-primary" id="saveSyncBtn">Conectar</button>
       </div>
     </div>
   </div>
@@ -1185,7 +1564,7 @@
 
   <script>
     /*****************************************************************
-     * ESTADO & ARMAZENAMENTO (LOCALSTORAGE + FIREBASE FIRESTORE)
+     * ESTADO & ARMAZENAMENTO UNIFICADO (G-PLANNER + NERDIFIQUE-SE)
      *****************************************************************/
     const STORAGE_KEY = 'gplanner_data_v1';
     const SYNC_CFG_KEY = 'gplanner_firebase_cfg_v1';
@@ -1194,16 +1573,20 @@
       events: [],
       tasks: [],
       holidays: [],
+      hobbies: [],     // { id, titulo, categoria, cor }
+      hobbyLogs: {},   // { 'YYYY-MM-DD': [id1, id2] }
       updatedAt: 0
     };
 
     let uiState = {
-      activeTab: 'calendar-view',
       calMode: 'week',
       anchorDate: new Date(),
       taskAnchorDate: new Date(),
       showDoneTasks: false,
-      selectedMonthDay: null
+      selectedMonthDay: null,
+      hcalMode: 'mes',
+      hcalRefDate: new Date(),
+      hobbySugIdx: 0
     };
 
     let db = null;
@@ -1219,6 +1602,113 @@
       outros:    { label: 'Outros',    color: '#64748b', bg: 'rgba(100, 116, 139, 0.20)' }
     };
 
+    const HOBBY_PALETTE = [
+      '#3b82f6', '#f59e0b', '#10b981', '#ec4899',
+      '#8b5cf6', '#06b6d4', '#f97316', '#e11d48'
+    ];
+
+    const NOVOS_HOBBIES = [
+      {
+        titulo: "Esboço Urbano & Arquitetônico",
+        categoria: "Arte & Desenho",
+        desc: "Desenhar fachadas, objetos e perspectivas reais com caneta nanquim ou lápis em caderno de bolso."
+      },
+      {
+        titulo: "Fotografia de Luz e Sombra",
+        categoria: "Fotografia",
+        desc: "Explorar composições minimalistas, reflexos e arquitetura urbana usando luz natural em horários específicos."
+      },
+      {
+        titulo: "Extração Manual de Cafés Especiais",
+        categoria: "Gastronomia",
+        desc: "Testar moagem, temperatura da água e métodos como V60 ou Prensa Francesa para extrair notas sensoriais."
+      },
+      {
+        titulo: "Análise de Trilhas Sonoras",
+        categoria: "Música",
+        desc: "Ouvir composições de jogos e filmes identificando leitmotifs e construção de tensão narrativa."
+      },
+      {
+        titulo: "Modelismo em Papel (Papercraft)",
+        categoria: "Atividades Manuais",
+        desc: "Construir réplicas geométricas, estruturas ou objetos mecânicos com papel de alta gramatura e estilete."
+      },
+      {
+        titulo: "Escrita de Contos Curtos",
+        categoria: "Leitura & Escrita",
+        desc: "Criar narrativas fechadas com início, conflito e desfecho em menos de 500 palavras."
+      },
+      {
+        titulo: "Mitologia Comparada",
+        categoria: "História & Cultura",
+        desc: "Estudar como civilizações isoladas construíram narrativas semelhantes sobre criação e heróis."
+      },
+      {
+        titulo: "Jogos de Estratégia & Tabuleiro",
+        categoria: "Jogos",
+        desc: "Dominar sistemas de regras complexos, gestão de recursos e teoria dos jogos em partidas solo ou em grupo."
+      }
+    ];
+
+    const BANCO_IDEIAS = {
+      "Passeios & Sair de Casa": [
+        "Visitar uma cafeteria nova e pedir um método de preparo que você nunca testou.",
+        "Fazer uma caminhada sem fones de ouvido por uma rua ou praça diferente observando a arquitetura.",
+        "Ir a uma livraria física ou sebo sem objetivo definido e folhear livros de áreas fora da sua rotina.",
+        "Assistir a uma sessão de cinema sozinho em um horário alternativo.",
+        "Explorar um mirante, orla ou parque no fim da tarde para acompanhar o pôr do sol."
+      ],
+      "Jogos Eletrônicos": [
+        "Jogar um título indie curto (2 a 4 horas de duração) do início ao fim.",
+        "Rejogar uma fase clássica de um jogo antigo tentando completar desafios secundários ou rotas alternativas.",
+        "Testar um gênero que você raramente joga (ex: puzzle narrativo, roguelike ou estratégia tática).",
+        "Desativar o HUD/minimapa de um jogo de exploração e navegar apenas por referências visuais do cenário."
+      ],
+      "Jogos de Tabuleiro": [
+        "Organizar uma noite de jogos modernos (Catan, Ticket to Ride, Carcassonne ou Azul) com amigos.",
+        "Testar o modo solo de um board game estratégico.",
+        "Aprender as regras de um jogo abstrato clássico como Go, Shogi ou Xadrez rápido.",
+        "Experimentar um jogo de cartas de dedução ou blefe em grupo."
+      ],
+      "Fotografia": [
+        "Sair com o celular e fazer uma série de 5 fotos focadas apenas em geometria e linhas arquitetônicas.",
+        "Fotografar o mesmo local em dois horários distintos para comparar a mudança de temperatura da luz.",
+        "Treinar fotografia noturna ou com baixa luz explorando placas de neon, postes e reflexos.",
+        "Fazer retratos espontâneos ou registrar detalhes do cotidiano em preto e branco."
+      ],
+      "Leitura & Escrita": [
+        "Ler um capítulo inteiro de um livro físico fazendo anotações rápidas no caderno.",
+        "Escrever uma página livre no papel sobre uma ideia de projeto ou reflexão do dia.",
+        "Ler um conto clássico completo em uma única sentada.",
+        "Resumir um conceito complexo que você aprendeu recentemente em no máximo 4 linhas."
+      ],
+      "Séries & Cinema": [
+        "Assistir a um filme clássico de ficção científica ou noir prestando atenção na fotografia e enquadramento.",
+        "Rever o episódio piloto de uma série marcante observando como o universo é apresentado.",
+        "Assistir a um documentário curto sobre engenharia, design ou bastidores de cinema."
+      ],
+      "Culinária & Cafés": [
+        "Preparar uma receita do zero sem usar ingredientes prontos ou industrializados.",
+        "Testar uma receita tradicional de outro país seguindo medidas exatas em gramas.",
+        "Preparar um café filtrado ajustando a proporção café/água na balança."
+      ],
+      "Música": [
+        "Ouvir um álbum conceitual inteiro na ordem original das faixas sem pular nenhuma.",
+        "Explorar a trilha sonora completa de um jogo ou filme enquanto trabalha ou desenha.",
+        "Descobrir 3 artistas instrumentais novos fora das suas playlists habituais."
+      ],
+      "Arte & Desenho": [
+        "Fazer um desenho de observação de 15 minutos de um objeto metálico, caneca ou ferramenta.",
+        "Treinar hachuras e sombras usando apenas caneta esferográfica no caderno A5.",
+        "Esboçar perspectivas simples de ambientes internos ou fachadas."
+      ],
+      "Atividades Manuais": [
+        "Fazer limpeza e manutenção preventiva em algum equipamento, notebook ou ferramenta.",
+        "Montar um modelo em papel (papercraft) ou quebra-cabeça mecânico.",
+        "Organizar cabos, bancada ou arquivos digitais pendentes."
+      ]
+    };
+
     function loadLocalState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -1227,7 +1717,23 @@
           state.events = parsed.events || [];
           state.tasks = parsed.tasks || [];
           state.holidays = parsed.holidays || [];
+          state.hobbies = parsed.hobbies || [];
+          state.hobbyLogs = parsed.hobbyLogs || {};
           state.updatedAt = parsed.updatedAt || 0;
+        }
+
+        // Migração automática caso existam dados antigos do Nerdifique-se neste navegador
+        const legacyHobbies = localStorage.getItem('nerdfique_hobbies');
+        const legacyLogs = localStorage.getItem('nerdfique_logs');
+        if (legacyHobbies && state.hobbies.length === 0) {
+          const parsedH = JSON.parse(legacyHobbies);
+          if (Array.isArray(parsedH) && parsedH.length > 0) {
+            state.hobbies = parsedH;
+            if (legacyLogs) {
+              state.hobbyLogs = JSON.parse(legacyLogs) || {};
+            }
+            saveState();
+          }
         }
       } catch (e) {
         console.error('Erro ao ler localStorage:', e);
@@ -1282,6 +1788,8 @@
             state.events = cloudData.events || [];
             state.tasks = cloudData.tasks || [];
             state.holidays = cloudData.holidays || [];
+            state.hobbies = cloudData.hobbies || [];
+            state.hobbyLogs = cloudData.hobbyLogs || {};
             state.updatedAt = cloudData.updatedAt;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             renderAll();
@@ -1306,6 +1814,8 @@
         events: state.events,
         tasks: state.tasks,
         holidays: state.holidays,
+        hobbies: state.hobbies,
+        hobbyLogs: state.hobbyLogs,
         updatedAt: state.updatedAt
       }).then(() => {
         setSyncStatus('online', 'Nuvem OK');
@@ -1360,13 +1870,6 @@
       return Array.isArray(state.holidays) && state.holidays.includes(iso);
     }
 
-    /**
-     * Calcula a intensidade do dia com base na soma de horas dos compromissos:
-     * - Até 1h (<= 60 min): Livre
-     * - Acima de 1h até 5h (<= 300 min): Leve
-     * - Acima de 5h até 7h (<= 420 min): Moderado
-     * - Acima de 7h (> 420 min): Intenso
-     */
     function getDayIntensity(events) {
       let totalMinutes = 0;
       events.forEach(ev => {
@@ -1673,7 +2176,7 @@
             <span class="task-day-date">${d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' })}</span>
           </div>
           <div class="task-input-row">
-            <input type="text" class="task-input" placeholder="+ Nova tarefa..." data-date="${iso}" />
+            <input type="text" class="task-input" placeholder="+ Nova tarefa" data-date="${iso}" />
           </div>
           <ul class="task-list" id="taskList-${iso}"></ul>
         `;
@@ -1721,6 +2224,222 @@
       }
     }
 
+    /*****************************************************************
+     * RENDERIZAÇÃO: HOBBIES & FREQUÊNCIA
+     *****************************************************************/
+    function atualizarDatalistCategorias() {
+      const datalist = document.getElementById('categoriasSalvas');
+      const unicas = [...new Set(state.hobbies.map(h => h.categoria).filter(Boolean))];
+      datalist.innerHTML = unicas.map(c => `<option value="${escapeHTML(c)}">`).join('');
+    }
+
+    function renderHobbiesView() {
+      const container = document.getElementById('listaHobbies');
+      const hoje = new Date();
+      const chaveHoje = toISO(hoje);
+      document.getElementById('checkinDataLabel').textContent = hoje.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+
+      atualizarDatalistCategorias();
+
+      if (state.hobbies.length === 0) {
+        container.innerHTML = `<div class="helper-text">Nenhum hobby cadastrado.</div>`;
+      } else {
+        const feitosHoje = state.hobbyLogs[chaveHoje] || [];
+        container.innerHTML = '';
+
+        state.hobbies.forEach(h => {
+          const marcado = feitosHoje.includes(h.id);
+          const estiloBox = marcado
+            ? `background-color: ${h.cor}; border-color: ${h.cor};`
+            : `border-color: ${h.cor};`;
+
+          const row = document.createElement('div');
+          row.className = 'hobby-check-row';
+          row.innerHTML = `
+            <div class="hobby-left">
+              <div class="custom-checkbox" style="${estiloBox}">${marcado ? '✓' : ''}</div>
+              <div>
+                <div class="hobby-title ${marcado ? 'checked-text' : ''}">
+                  <span class="hobby-color-dot" style="background:${h.cor};"></span>${escapeHTML(h.titulo)}
+                </div>
+                <div class="hobby-cat-sub">${escapeHTML(h.categoria)}</div>
+              </div>
+            </div>
+            <button class="icon-del-btn" title="Remover">&times;</button>
+          `;
+
+          row.querySelector('.hobby-left').onclick = () => toggleHobbyToday(h.id);
+          row.querySelector('.icon-del-btn').onclick = () => removeHobby(h.id);
+          container.appendChild(row);
+        });
+      }
+
+      renderHobbyCalendar();
+    }
+
+    function toggleHobbyToday(hobbyId) {
+      const chaveHoje = toISO(new Date());
+      state.hobbyLogs[chaveHoje] = state.hobbyLogs[chaveHoje] || [];
+      const idx = state.hobbyLogs[chaveHoje].indexOf(hobbyId);
+      if (idx === -1) {
+        state.hobbyLogs[chaveHoje].push(hobbyId);
+      } else {
+        state.hobbyLogs[chaveHoje].splice(idx, 1);
+      }
+      saveState();
+    }
+
+    function removeHobby(id) {
+      state.hobbies = state.hobbies.filter(h => h.id !== id);
+      saveState();
+    }
+
+    function renderHobbyCalendar() {
+      const grid = document.getElementById('hcalGrid');
+      const tituloPeriodo = document.getElementById('hcalPeriodoTitulo');
+      const legenda = document.getElementById('hcalLegenda');
+      const tabelaStats = document.getElementById('tabelaResumoMes');
+
+      const hojeChave = toISO(new Date());
+      const anoRef = uiState.hcalRefDate.getFullYear();
+      const mesRef = uiState.hcalRefDate.getMonth();
+
+      const mapaHobbies = {};
+      state.hobbies.forEach(h => { mapaHobbies[h.id] = h; });
+
+      grid.innerHTML = '';
+
+      if (uiState.hcalMode === 'mes') {
+        tituloPeriodo.textContent = formatMonthYear(uiState.hcalRefDate);
+
+        const primeiroDiaSemana = new Date(anoRef, mesRef, 1).getDay();
+        const totalDiasMes = new Date(anoRef, mesRef + 1, 0).getDate();
+
+        for (let i = 0; i < primeiroDiaSemana; i++) {
+          grid.innerHTML += `<div class="hcal-cell empty"></div>`;
+        }
+
+        for (let dia = 1; dia <= totalDiasMes; dia++) {
+          const dataCelula = new Date(anoRef, mesRef, dia);
+          const chave = toISO(dataCelula);
+          const idsFeitos = state.hobbyLogs[chave] || [];
+          const isHoje = chave === hojeChave;
+
+          let bolinhasHtml = '';
+          idsFeitos.forEach(id => {
+            if (mapaHobbies[id]) {
+              bolinhasHtml += `<span class="hcal-dot" style="background:${mapaHobbies[id].cor};" title="${escapeHTML(mapaHobbies[id].titulo)}"></span>`;
+            }
+          });
+
+          grid.innerHTML += `
+            <div class="hcal-cell ${isHoje ? 'today' : ''}">
+              <span class="hcal-day-num">${dia}</span>
+              <div class="hcal-dots">${bolinhasHtml}</div>
+            </div>
+          `;
+        }
+      } else {
+        const diaSemana = uiState.hcalRefDate.getDay();
+        const inicioSemana = addDays(uiState.hcalRefDate, -diaSemana);
+        const fimSemana = addDays(inicioSemana, 6);
+
+        const fmtCurto = { day: '2-digit', month: 'short' };
+        tituloPeriodo.textContent = `${inicioSemana.toLocaleDateString('pt-BR', fmtCurto)} – ${fimSemana.toLocaleDateString('pt-BR', fmtCurto)}`;
+
+        for (let i = 0; i < 7; i++) {
+          const dataCelula = addDays(inicioSemana, i);
+          const chave = toISO(dataCelula);
+          const idsFeitos = state.hobbyLogs[chave] || [];
+          const isHoje = chave === hojeChave;
+
+          let bolinhasHtml = '';
+          idsFeitos.forEach(id => {
+            if (mapaHobbies[id]) {
+              bolinhasHtml += `<span class="hcal-dot" style="background:${mapaHobbies[id].cor};"></span>`;
+            }
+          });
+
+          grid.innerHTML += `
+            <div class="hcal-cell ${isHoje ? 'today' : ''}" style="min-height: 64px;">
+              <span class="hcal-day-num">${dataCelula.getDate()}</span>
+              <div class="hcal-dots">${bolinhasHtml}</div>
+            </div>
+          `;
+        }
+      }
+
+      if (state.hobbies.length > 0) {
+        legenda.style.display = 'flex';
+        legenda.innerHTML = state.hobbies.map(h => `
+          <span class="hcal-legend-item">
+            <span class="hobby-color-dot" style="background:${h.cor};"></span>${escapeHTML(h.titulo)}
+          </span>
+        `).join('');
+
+        const contagemMensal = {};
+        state.hobbies.forEach(h => { contagemMensal[h.id] = 0; });
+
+        const prefixoMes = `${anoRef}-${String(mesRef + 1).padStart(2, '0')}-`;
+        Object.keys(state.hobbyLogs).forEach(chaveData => {
+          if (chaveData.startsWith(prefixoMes)) {
+            state.hobbyLogs[chaveData].forEach(id => {
+              if (contagemMensal[id] !== undefined) {
+                contagemMensal[id]++;
+              }
+            });
+          }
+        });
+
+        const ordenados = [...state.hobbies].sort((a, b) => contagemMensal[b.id] - contagemMensal[a.id]);
+        const maisPraticado = ordenados[0];
+        const menosPraticado = ordenados[ordenados.length - 1];
+
+        const qtdMais = contagemMensal[maisPraticado.id];
+        const qtdMenos = contagemMensal[menosPraticado.id];
+
+        tabelaStats.innerHTML = `
+          <tr>
+            <td class="stats-label">Mais praticado</td>
+            <td class="stats-val" style="color:${maisPraticado.cor};">
+              ${qtdMais > 0 ? `${escapeHTML(maisPraticado.titulo)} (${qtdMais}d)` : '—'}
+            </td>
+          </tr>
+          <tr>
+            <td class="stats-label">Menos praticado</td>
+            <td class="stats-val" style="color:${menosPraticado.cor};">
+              ${state.hobbies.length > 1 ? `${escapeHTML(menosPraticado.titulo)} (${qtdMenos}d)` : '—'}
+            </td>
+          </tr>
+        `;
+      } else {
+        legenda.style.display = 'none';
+        tabelaStats.innerHTML = '';
+      }
+    }
+
+    /*****************************************************************
+     * RENDERIZAÇÃO: EXPLORAR
+     *****************************************************************/
+    function initExploreView() {
+      const select = document.getElementById('selectCategoriaExplorar');
+      select.innerHTML = '';
+      Object.keys(BANCO_IDEIAS).forEach(cat => {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        select.appendChild(opt);
+      });
+      renderHobbySugerido();
+    }
+
+    function renderHobbySugerido() {
+      const item = NOVOS_HOBBIES[uiState.hobbySugIdx];
+      document.getElementById('hobbySugCat').textContent = item.categoria;
+      document.getElementById('hobbySugTitulo').textContent = item.titulo;
+      document.getElementById('hobbySugDesc').textContent = item.desc;
+    }
+
     function renderAll() {
       if (uiState.calMode === 'week') {
         document.getElementById('weekContainer').style.display = 'block';
@@ -1732,6 +2451,7 @@
         renderMonthCalendar();
       }
       renderTasksBoard();
+      renderHobbiesView();
     }
 
     /*****************************************************************
@@ -1847,21 +2567,25 @@
     }
 
     function escapeHTML(str) {
-      return str.replace(/[&<>"']/g, m => ({
+      return String(str).replace(/[&<>"']/g, m => ({
         '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
       }[m]));
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('[data-tab]').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.view-section').forEach(s => {
+        s.classList.toggle('active', s.id === tabId);
+      });
     }
 
     /*****************************************************************
      * EVENT LISTENERS
      *****************************************************************/
     document.querySelectorAll('[data-tab]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-tab]').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
-        document.getElementById(btn.dataset.tab).classList.add('active');
-      });
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
     });
 
     document.querySelectorAll('[data-calmode]').forEach(btn => {
@@ -1916,6 +2640,98 @@
       saveState();
     };
 
+    // Hobbies Listeners
+    document.getElementById('addHobbyBtn').onclick = () => {
+      const tituloInput = document.getElementById('inputHobbyTitulo');
+      const catInput = document.getElementById('inputHobbyCat');
+      const titulo = tituloInput.value.trim();
+      const cat = catInput.value.trim() || 'Geral';
+      if (!titulo) return;
+
+      const coresUsadas = state.hobbies.map(h => h.cor);
+      const corLivre = HOBBY_PALETTE.find(c => !coresUsadas.includes(c)) || HOBBY_PALETTE[state.hobbies.length % HOBBY_PALETTE.length];
+
+      state.hobbies.push({
+        id: Date.now(),
+        titulo,
+        categoria: cat,
+        cor: corLivre
+      });
+
+      tituloInput.value = '';
+      catInput.value = '';
+      saveState();
+    };
+
+    document.getElementById('btnHCalMes').onclick = () => {
+      uiState.hcalMode = 'mes';
+      document.getElementById('btnHCalMes').classList.add('active');
+      document.getElementById('btnHCalSemana').classList.remove('active');
+      renderHobbyCalendar();
+    };
+
+    document.getElementById('btnHCalSemana').onclick = () => {
+      uiState.hcalMode = 'semana';
+      document.getElementById('btnHCalSemana').classList.add('active');
+      document.getElementById('btnHCalMes').classList.remove('active');
+      renderHobbyCalendar();
+    };
+
+    document.getElementById('prevHCalBtn').onclick = () => {
+      if (uiState.hcalMode === 'mes') {
+        uiState.hcalRefDate = new Date(uiState.hcalRefDate.getFullYear(), uiState.hcalRefDate.getMonth() - 1, 1);
+      } else {
+        uiState.hcalRefDate = addDays(uiState.hcalRefDate, -7);
+      }
+      renderHobbyCalendar();
+    };
+
+    document.getElementById('nextHCalBtn').onclick = () => {
+      if (uiState.hcalMode === 'mes') {
+        uiState.hcalRefDate = new Date(uiState.hcalRefDate.getFullYear(), uiState.hcalRefDate.getMonth() + 1, 1);
+      } else {
+        uiState.hcalRefDate = addDays(uiState.hcalRefDate, 7);
+      }
+      renderHobbyCalendar();
+    };
+
+    // Explorar Listeners
+    document.getElementById('trocarHobbySugBtn').onclick = () => {
+      let novoIdx;
+      do {
+        novoIdx = Math.floor(Math.random() * NOVOS_HOBBIES.length);
+      } while (novoIdx === uiState.hobbySugIdx && NOVOS_HOBBIES.length > 1);
+      uiState.hobbySugIdx = novoIdx;
+      renderHobbySugerido();
+    };
+
+    document.getElementById('salvarSugHobbyBtn').onclick = () => {
+      const item = NOVOS_HOBBIES[uiState.hobbySugIdx];
+      const jaExiste = state.hobbies.some(h => h.titulo.toLowerCase() === item.titulo.toLowerCase());
+      if (!jaExiste) {
+        const coresUsadas = state.hobbies.map(h => h.cor);
+        const corLivre = HOBBY_PALETTE.find(c => !coresUsadas.includes(c)) || HOBBY_PALETTE[state.hobbies.length % HOBBY_PALETTE.length];
+        state.hobbies.push({
+          id: Date.now(),
+          titulo: item.titulo,
+          categoria: item.categoria,
+          cor: corLivre
+        });
+        saveState();
+      }
+      switchTab('hobbies-view');
+    };
+
+    document.getElementById('gerarIdeiaBtn').onclick = () => {
+      const cat = document.getElementById('selectCategoriaExplorar').value;
+      const lista = BANCO_IDEIAS[cat];
+      const ideia = lista[Math.floor(Math.random() * lista.length)];
+      const box = document.getElementById('boxSugestao');
+      box.textContent = ideia;
+      box.style.display = 'block';
+    };
+
+    // Compromissos Modal Listeners
     document.getElementById('newEventBtn').onclick = () => openEventModal();
     document.getElementById('eventRepeat').onchange = updateRepeatUI;
 
@@ -2034,6 +2850,8 @@
             state.events = imported.events || [];
             state.tasks = imported.tasks || [];
             state.holidays = imported.holidays || [];
+            state.hobbies = imported.hobbies || [];
+            state.hobbyLogs = imported.hobbyLogs || {};
             saveState();
           }
         } catch (err) {
@@ -2058,12 +2876,12 @@
       try {
         const config = JSON.parse(document.getElementById('firebaseConfigInput').value.trim());
         const spaceId = document.getElementById('syncSpaceId').value.trim();
-        if (!spaceId) return alert('Defina um ID para o espaço de sincronização.');
+        if (!spaceId) return alert('Defina um ID para o espaço.');
         localStorage.setItem(SYNC_CFG_KEY, JSON.stringify({ config, spaceId }));
         document.getElementById('syncModal').classList.remove('open');
         initCloudSync();
       } catch (e) {
-        alert('O JSON de configuração do Firebase está mal formatado.');
+        alert('JSON inválido.');
       }
     };
 
@@ -2077,6 +2895,7 @@
 
     // Inicialização
     loadLocalState();
+    initExploreView();
     renderAll();
     initCloudSync();
   </script>
