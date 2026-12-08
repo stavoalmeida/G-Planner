@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>G-Planner — Organização & Agenda</title>
+  <title>G-Planner</title>
   <meta name="theme-color" content="#0d1117" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -20,26 +20,33 @@
   <style>
     :root {
       --bg-base: #0d1117;
-      --bg-surface: #161b22;
-      --bg-elevated: #1f242c;
-      --bg-hover: #262c36;
-      --border-subtle: #2b323b;
-      --border-strong: #3d4652;
+      --bg-surface: #141920;
+      --bg-elevated: #1c222b;
+      --bg-hover: #242b36;
+      --border-subtle: #252c37;
+      --border-strong: #36404e;
       --text-primary: #e6edf3;
       --text-secondary: #8b949e;
-      --text-muted: #6e7681;
+      --text-muted: #656d76;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --danger: #ef4444;
       --success: #10b981;
-      --free-day-bg: rgba(16, 185, 129, 0.06);
-      --free-day-border: rgba(16, 185, 129, 0.25);
+
+      --free-day-bg: rgba(16, 185, 129, 0.045);
+      --free-day-border: rgba(16, 185, 129, 0.22);
+
+      --holiday-bg: rgba(239, 68, 68, 0.09);
+      --holiday-border: rgba(239, 68, 68, 0.35);
+      --holiday-text: #f87171;
 
       /* Categorias */
       --cat-trabalho: #3b82f6;
       --cat-faculdade: #8b5cf6;
       --cat-projetos: #f59e0b;
       --cat-pessoal: #10b981;
+      --cat-lazer: #ec4899;
+      --cat-outros: #64748b;
 
       --font-sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
@@ -69,7 +76,7 @@
     header {
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 12px 20px;
+      padding: 10px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -77,7 +84,6 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      flex-wrap: wrap;
     }
 
     .brand {
@@ -86,7 +92,7 @@
       gap: 10px;
       font-family: var(--font-mono);
       font-weight: 700;
-      font-size: 16px;
+      font-size: 15px;
       letter-spacing: -0.03em;
       color: var(--text-primary);
       user-select: none;
@@ -102,16 +108,6 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-    }
-
-    .brand-tag {
-      font-size: 10px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      padding: 1px 6px;
-      border-radius: 4px;
     }
 
     .nav-tabs {
@@ -132,13 +128,35 @@
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
     }
 
     .tab-btn.active {
       background: var(--bg-elevated);
       color: var(--text-primary);
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    .icon-tab {
+      padding: 7px 18px;
+    }
+
+    .icon-tab svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .header-actions {
@@ -151,7 +169,7 @@
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       color: var(--text-primary);
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 6px;
       font-size: 12.5px;
       font-weight: 500;
@@ -179,13 +197,13 @@
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.15);
-      border-color: rgba(239, 68, 68, 0.4);
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.35);
       color: #fca5a5;
     }
 
     .btn-danger:hover {
-      background: rgba(239, 68, 68, 0.25);
+      background: rgba(239, 68, 68, 0.22);
     }
 
     .sync-badge {
@@ -241,7 +259,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .toolbar-left, .toolbar-right {
@@ -253,9 +271,9 @@
 
     .period-title {
       font-family: var(--font-mono);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
-      min-width: 180px;
+      min-width: 175px;
       text-align: center;
     }
 
@@ -264,8 +282,9 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-secondary);
+      flex-wrap: wrap;
     }
 
     .legend-item {
@@ -275,8 +294,8 @@
     }
 
     .legend-color {
-      width: 9px;
-      height: 9px;
+      width: 8px;
+      height: 8px;
       border-radius: 2px;
     }
 
@@ -291,13 +310,13 @@
     .week-scroll {
       overflow-x: auto;
       overflow-y: auto;
-      max-height: calc(100vh - 185px);
+      max-height: calc(100vh - 180px);
       position: relative;
     }
 
     .week-grid-header {
       display: grid;
-      grid-template-columns: 56px repeat(7, minmax(130px, 1fr));
+      grid-template-columns: 54px repeat(7, minmax(128px, 1fr));
       background: var(--bg-elevated);
       border-bottom: 1px solid var(--border-subtle);
       position: sticky;
@@ -306,13 +325,22 @@
     }
 
     .week-day-head {
-      padding: 10px 8px;
+      padding: 9px 8px;
       text-align: center;
       border-left: 1px solid var(--border-subtle);
     }
 
     .week-day-head.today {
       background: rgba(59, 130, 246, 0.1);
+    }
+
+    .week-day-head.holiday {
+      background: var(--holiday-bg);
+    }
+
+    .week-day-head.holiday .week-day-name,
+    .week-day-head.holiday .week-day-num {
+      color: var(--holiday-text);
     }
 
     .week-day-name {
@@ -324,7 +352,7 @@
 
     .week-day-num {
       font-family: var(--font-mono);
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       margin-top: 2px;
     }
@@ -335,7 +363,7 @@
 
     .week-body {
       display: grid;
-      grid-template-columns: 56px repeat(7, minmax(130px, 1fr));
+      grid-template-columns: 54px repeat(7, minmax(128px, 1fr));
       position: relative;
     }
 
@@ -350,7 +378,7 @@
       height: var(--hour-height);
       border-bottom: 1px solid var(--border-subtle);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
       padding: 4px 6px 0 0;
       text-align: right;
@@ -359,12 +387,16 @@
     .day-col {
       position: relative;
       border-left: 1px solid var(--border-subtle);
-      height: calc(18 * var(--hour-height)); /* 06:00 às 24:00 */
+      height: calc(18 * var(--hour-height));
+    }
+
+    .day-col.holiday {
+      background: rgba(239, 68, 68, 0.03);
     }
 
     .hour-line {
       height: var(--hour-height);
-      border-bottom: 1px solid rgba(43, 50, 59, 0.55);
+      border-bottom: 1px solid rgba(37, 44, 55, 0.5);
       cursor: pointer;
     }
 
@@ -406,7 +438,7 @@
       background: rgba(59, 130, 246, 0.16);
       color: var(--text-primary);
       z-index: 10;
-      transition: filter 0.12s ease, transform 0.12s ease;
+      transition: filter 0.12s ease;
     }
 
     .event-block:hover {
@@ -416,7 +448,7 @@
 
     .event-block-time {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       opacity: 0.85;
     }
 
@@ -443,7 +475,7 @@
     }
 
     .month-weekdays div {
-      padding: 10px;
+      padding: 9px;
       text-align: center;
       font-size: 11px;
       text-transform: uppercase;
@@ -457,10 +489,10 @@
     }
 
     .month-cell {
-      min-height: 104px;
+      min-height: 100px;
       border-right: 1px solid var(--border-subtle);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 8px;
+      padding: 7px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -473,11 +505,15 @@
     }
 
     .month-cell.other-month {
-      opacity: 0.35;
+      opacity: 0.3;
     }
 
-    .month-cell.is-free:not(.other-month) {
+    .month-cell.is-free:not(.other-month):not(.is-holiday) {
       background: var(--free-day-bg);
+    }
+
+    .month-cell.is-holiday:not(.other-month) {
+      background: var(--holiday-bg);
     }
 
     .month-cell:hover {
@@ -488,12 +524,17 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 4px;
     }
 
     .month-day-num {
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
+    }
+
+    .month-cell.is-holiday:not(.other-month) .month-day-num {
+      color: var(--holiday-text);
     }
 
     .month-cell.today .month-day-num {
@@ -505,9 +546,19 @@
 
     .free-tag {
       font-family: var(--font-mono);
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--success);
       border: 1px solid var(--free-day-border);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .holiday-tag {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--holiday-text);
+      border: 1px solid var(--holiday-border);
+      background: rgba(239, 68, 68, 0.12);
       padding: 1px 5px;
       border-radius: 4px;
     }
@@ -531,7 +582,7 @@
 
     .month-more {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--text-secondary);
     }
 
@@ -558,6 +609,10 @@
       border-color: var(--accent);
     }
 
+    .task-day-card.holiday {
+      border-color: var(--holiday-border);
+    }
+
     .task-day-header {
       display: flex;
       justify-content: space-between;
@@ -570,6 +625,10 @@
     .task-day-title {
       font-weight: 600;
       font-size: 13px;
+    }
+
+    .task-day-card.holiday .task-day-title {
+      color: var(--holiday-text);
     }
 
     .task-day-date {
@@ -646,7 +705,7 @@
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.7);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
       align-items: center;
       justify-content: center;
@@ -758,6 +817,7 @@
       margin-top: 18px;
       padding-top: 12px;
       border-top: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
     }
 
     .helper-text {
@@ -768,7 +828,10 @@
 
     @media (max-width: 768px) {
       header {
-        padding: 10px 14px;
+        padding: 10px 12px;
+      }
+      .brand span {
+        display: none;
       }
       main {
         padding: 12px;
@@ -780,7 +843,7 @@
         min-height: auto;
       }
       .month-cell {
-        min-height: 76px;
+        min-height: 74px;
         padding: 5px;
       }
     }
@@ -797,12 +860,24 @@
         </svg>
       </div>
       <span>G-Planner</span>
-      <span class="brand-tag">v1.0</span>
     </div>
 
+    <!-- Abas com Ícones -->
     <div class="nav-tabs">
-      <button class="tab-btn active" data-tab="calendar-view">Compromissos (Macro)</button>
-      <button class="tab-btn" data-tab="tasks-view">Tarefas da Semana (Micro)</button>
+      <button class="tab-btn icon-tab active" data-tab="calendar-view" title="Compromissos" aria-label="Compromissos">
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+          <line x1="16" y1="2" x2="16" y2="6"></line>
+          <line x1="8" y1="2" x2="8" y2="6"></line>
+          <line x1="3" y1="10" x2="21" y2="10"></line>
+        </svg>
+      </button>
+      <button class="tab-btn icon-tab" data-tab="tasks-view" title="Tarefas da Semana" aria-label="Tarefas da Semana">
+        <svg viewBox="0 0 24 24">
+          <path d="M9 11l3 3L22 4"></path>
+          <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+        </svg>
+      </button>
     </div>
 
     <div class="header-actions">
@@ -832,6 +907,8 @@
           <div class="legend-item"><span class="legend-color" style="background:var(--cat-faculdade)"></span>Faculdade</div>
           <div class="legend-item"><span class="legend-color" style="background:var(--cat-projetos)"></span>Projetos</div>
           <div class="legend-item"><span class="legend-color" style="background:var(--cat-pessoal)"></span>Pessoal</div>
+          <div class="legend-item"><span class="legend-color" style="background:var(--cat-lazer)"></span>Lazer</div>
+          <div class="legend-item"><span class="legend-color" style="background:var(--cat-outros)"></span>Outros</div>
         </div>
 
         <div class="toolbar-right">
@@ -894,7 +971,7 @@
 
         <div class="form-group">
           <label>Título</label>
-          <input type="text" id="eventTitle" required placeholder="Ex: Aula de Concreto, Reunião, Academia..." />
+          <input type="text" id="eventTitle" required placeholder="Ex: Aula de Concreto, Reunião, Cinema..." />
         </div>
 
         <div class="form-row">
@@ -905,6 +982,8 @@
               <option value="faculdade">Faculdade</option>
               <option value="projetos">Projetos</option>
               <option value="pessoal">Pessoal</option>
+              <option value="lazer">Lazer</option>
+              <option value="outros">Outros</option>
             </select>
           </div>
           <div class="form-group">
@@ -983,7 +1062,7 @@
     </div>
   </div>
 
-  <!-- MODAL: DETALHES DO DIA (VISÃO MENSAL) -->
+  <!-- MODAL: DETALHES DO DIA (VISÃO MENSAL + FERIADO) -->
   <div class="modal-backdrop" id="dayDetailModal">
     <div class="modal">
       <div class="modal-header">
@@ -991,9 +1070,12 @@
         <button class="close-btn" data-close="dayDetailModal">&times;</button>
       </div>
       <div id="dayDetailList" style="display:flex; flex-direction:column; gap:8px;"></div>
-      <div class="modal-footer">
-        <button type="button" class="btn" id="jumpToWeekBtn">Ver na Semana</button>
-        <button type="button" class="btn btn-primary" id="addEventOnDayBtn">+ Novo Compromisso</button>
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button type="button" class="btn" id="toggleHolidayBtn">Marcar Feriado</button>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn" id="jumpToWeekBtn">Ver Semana</button>
+          <button type="button" class="btn btn-primary" id="addEventOnDayBtn">+ Compromisso</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1014,7 +1096,7 @@
       </div>
       <div class="form-group">
         <label>ID do Espaço de Sincronização (Palavra-chave única)</label>
-        <input type="text" id="syncSpaceId" placeholder="Ex: gustavo-gplanner-2026" />
+        <input type="text" id="syncSpaceId" placeholder="Ex: gustavo-gp-2026" />
         <div class="helper-text">Use o mesmo ID no celular e no notebook para compartilhar os dados.</div>
       </div>
       <div class="modal-footer">
@@ -1036,8 +1118,9 @@
     const SYNC_CFG_KEY = 'gplanner_firebase_cfg_v1';
 
     let state = {
-      events: [],     // { id, title, category, startDate, startTime, endTime, repeat, weeklyDays, intervalDays, repeatUntil, notes, exceptions: [] }
-      tasks: [],      // { id, date, text, done }
+      events: [],     // Compromissos
+      tasks: [],      // Tarefas semanais
+      holidays: [],   // Array de strings ISO 'YYYY-MM-DD' marcados como feriado
       updatedAt: 0
     };
 
@@ -1058,7 +1141,9 @@
       trabalho:  { label: 'Trabalho',  color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.16)' },
       faculdade: { label: 'Faculdade', color: '#8b5cf6', bg: 'rgba(139, 92, 246, 0.16)' },
       projetos:  { label: 'Projetos',  color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.16)' },
-      pessoal:   { label: 'Pessoal',   color: '#10b981', bg: 'rgba(16, 185, 129, 0.16)' }
+      pessoal:   { label: 'Pessoal',   color: '#10b981', bg: 'rgba(16, 185, 129, 0.16)' },
+      lazer:     { label: 'Lazer',     color: '#ec4899', bg: 'rgba(236, 72, 153, 0.16)' },
+      outros:    { label: 'Outros',    color: '#64748b', bg: 'rgba(100, 116, 139, 0.20)' }
     };
 
     function loadLocalState() {
@@ -1068,6 +1153,7 @@
           const parsed = JSON.parse(raw);
           state.events = parsed.events || [];
           state.tasks = parsed.tasks || [];
+          state.holidays = parsed.holidays || [];
           state.updatedAt = parsed.updatedAt || 0;
         }
       } catch (e) {
@@ -1122,6 +1208,7 @@
             isRemoteUpdate = true;
             state.events = cloudData.events || [];
             state.tasks = cloudData.tasks || [];
+            state.holidays = cloudData.holidays || [];
             state.updatedAt = cloudData.updatedAt;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
             renderAll();
@@ -1145,6 +1232,7 @@
       db.collection('gplanner_workspaces').doc(spaceId).set({
         events: state.events,
         tasks: state.tasks,
+        holidays: state.holidays,
         updatedAt: state.updatedAt
       }).then(() => {
         setSyncStatus('online', 'Nuvem OK');
@@ -1155,7 +1243,7 @@
     }
 
     /*****************************************************************
-     * UTILITÁRIOS DE DATA
+     * UTILITÁRIOS DE DATA & FERIADOS
      *****************************************************************/
     function toISO(date) {
       const y = date.getFullYear();
@@ -1195,6 +1283,10 @@
         .replace(/^\w/, c => c.toUpperCase());
     }
 
+    function isHoliday(iso) {
+      return Array.isArray(state.holidays) && state.holidays.includes(iso);
+    }
+
     /*****************************************************************
      * MOTOR DE RECORRÊNCIA
      *****************************************************************/
@@ -1208,7 +1300,7 @@
 
       if (ev.repeatUntil && targetISO > ev.repeatUntil) return false;
 
-      const dow = targetDate.getDay(); // 0=Dom .. 6=Sab
+      const dow = targetDate.getDay();
 
       switch (ev.repeat) {
         case 'none':
@@ -1259,18 +1351,20 @@
       for (let i = 0; i < 7; i++) {
         const d = addDays(monday, i);
         const iso = toISO(d);
+        const holiday = isHoliday(iso);
         weekDates.push(d);
 
         const cell = document.createElement('div');
-        cell.className = 'week-day-head' + (iso === todayISO ? ' today' : '');
+        cell.className = 'week-day-head'
+          + (iso === todayISO ? ' today' : '')
+          + (holiday ? ' holiday' : '');
         cell.innerHTML = `
-          <div class="week-day-name">${dayNames[i]}</div>
+          <div class="week-day-name">${dayNames[i]}${holiday ? ' • Feriado' : ''}</div>
           <div class="week-day-num">${String(d.getDate()).padStart(2, '0')}</div>
         `;
         header.appendChild(cell);
       }
 
-      // Coluna de horas (06:00 às 23:00)
       const timeCol = document.createElement('div');
       timeCol.className = 'time-col';
       for (let h = 6; h <= 23; h++) {
@@ -1286,7 +1380,7 @@
       weekDates.forEach(d => {
         const iso = toISO(d);
         const col = document.createElement('div');
-        col.className = 'day-col';
+        col.className = 'day-col' + (isHoliday(iso) ? ' holiday' : '');
 
         for (let h = 6; h <= 23; h++) {
           const line = document.createElement('div');
@@ -1295,7 +1389,6 @@
           col.appendChild(line);
         }
 
-        // Linha do horário atual
         if (iso === todayISO) {
           const now = new Date();
           const minsFrom6 = (now.getHours() - 6) * 60 + now.getMinutes();
@@ -1307,7 +1400,6 @@
           }
         }
 
-        // Eventos do dia
         const events = getEventsForDate(d);
         events.forEach(ev => {
           const [sh, sm] = ev.startTime.split(':').map(Number);
@@ -1340,7 +1432,7 @@
     }
 
     /*****************************************************************
-     * RENDERIZAÇÃO: VISÃO MENSAL (FOCO EM DIAS LIVRES)
+     * RENDERIZAÇÃO: VISÃO MENSAL (FOCO EM DIAS LIVRES & FERIADOS)
      *****************************************************************/
     function renderMonthCalendar() {
       const year = uiState.anchorDate.getFullYear();
@@ -1360,12 +1452,20 @@
         const isCurrentMonth = d.getMonth() === month;
         const events = getEventsForDate(d);
         const isFree = events.length === 0;
+        const holiday = isHoliday(iso);
 
         const cell = document.createElement('div');
         cell.className = 'month-cell'
           + (!isCurrentMonth ? ' other-month' : '')
           + (iso === todayISO ? ' today' : '')
-          + (isFree ? ' is-free' : '');
+          + (isFree ? ' is-free' : '')
+          + (holiday ? ' is-holiday' : '');
+
+        let badgeHTML = '';
+        if (isCurrentMonth) {
+          if (holiday) badgeHTML = '<span class="holiday-tag">Feriado</span>';
+          else if (isFree) badgeHTML = '<span class="free-tag">Livre</span>';
+        }
 
         let pillsHTML = '';
         events.slice(0, 3).forEach(ev => {
@@ -1379,7 +1479,7 @@
         cell.innerHTML = `
           <div class="month-cell-top">
             <span class="month-day-num">${d.getDate()}</span>
-            ${isFree && isCurrentMonth ? '<span class="free-tag">Livre</span>' : ''}
+            ${badgeHTML}
           </div>
           <div class="month-pills">${pillsHTML}</div>
         `;
@@ -1407,9 +1507,12 @@
       for (let i = 0; i < 7; i++) {
         const d = addDays(monday, i);
         const iso = toISO(d);
+        const holiday = isHoliday(iso);
 
         const card = document.createElement('div');
-        card.className = 'task-day-card' + (iso === todayISO ? ' today' : '');
+        card.className = 'task-day-card'
+          + (iso === todayISO ? ' today' : '')
+          + (holiday ? ' holiday' : '');
 
         const dayTasks = state.tasks.filter(t => t.date === iso && (uiState.showDoneTasks || !t.done));
 
@@ -1542,16 +1645,27 @@
     function openDayDetailModal(date) {
       uiState.selectedMonthDay = date;
       const iso = toISO(date);
+      const holiday = isHoliday(iso);
+
       document.getElementById('dayDetailTitle').textContent = date.toLocaleDateString('pt-BR', {
         weekday: 'long', day: '2-digit', month: 'long'
       });
+
+      const holidayBtn = document.getElementById('toggleHolidayBtn');
+      if (holiday) {
+        holidayBtn.textContent = 'Remover Feriado';
+        holidayBtn.classList.add('btn-danger');
+      } else {
+        holidayBtn.textContent = 'Marcar Feriado';
+        holidayBtn.classList.remove('btn-danger');
+      }
 
       const list = document.getElementById('dayDetailList');
       list.innerHTML = '';
       const events = getEventsForDate(date);
 
       if (events.length === 0) {
-        list.innerHTML = '<div class="helper-text">Dia livre — nenhum compromisso agendado.</div>';
+        list.innerHTML = `<div class="helper-text">${holiday ? 'Dia marcado como feriado — sem compromissos.' : 'Dia livre — nenhum compromisso agendado.'}</div>`;
       } else {
         events.forEach(ev => {
           const cat = CATEGORIES[ev.category] || CATEGORIES.trabalho;
@@ -1707,6 +1821,20 @@
       saveState();
     };
 
+    document.getElementById('toggleHolidayBtn').onclick = () => {
+      if (!uiState.selectedMonthDay) return;
+      const iso = toISO(uiState.selectedMonthDay);
+      state.holidays = state.holidays || [];
+      const idx = state.holidays.indexOf(iso);
+      if (idx > -1) {
+        state.holidays.splice(idx, 1);
+      } else {
+        state.holidays.push(iso);
+      }
+      saveState();
+      openDayDetailModal(uiState.selectedMonthDay);
+    };
+
     document.getElementById('jumpToWeekBtn').onclick = () => {
       if (uiState.selectedMonthDay) {
         uiState.anchorDate = uiState.selectedMonthDay;
@@ -1743,7 +1871,9 @@
         try {
           const imported = JSON.parse(evt.target.result);
           if (imported.events && imported.tasks) {
-            state = imported;
+            state.events = imported.events || [];
+            state.tasks = imported.tasks || [];
+            state.holidays = imported.holidays || [];
             saveState();
           }
         } catch (err) {
